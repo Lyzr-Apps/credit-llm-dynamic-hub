@@ -1,0 +1,103 @@
+{
+  "agent_name": "Problem Analyzer Agent",
+  "agent_id": "695abf02c2dad05ba69ac4fb",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes problem statements and designs optimal agent architectures with infrastructure requirements including agent count, KB size, tools, and resource estimates",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "architecture_type": "string",
+      "agent_count": "number",
+      "agents": [
+        {
+          "name": "string",
+          "type": "string",
+          "purpose": "string",
+          "tools": [
+            "string"
+          ]
+        }
+      ],
+      "knowledge_base_required": "boolean",
+      "knowledge_base_estimated_size": "string",
+      "tools_needed": [
+        "string"
+      ],
+      "rai_required": "boolean",
+      "estimated_tokens_per_request": "number",
+      "memory_usage_gb": "number",
+      "reasoning": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "architecture_type": "single_agent",
+      "agent_count": 1,
+      "agents": [
+        {
+          "name": "CustomerSupportChatbot",
+          "type": "conversational_agent",
+          "purpose": "Answers customer questions using company documentation and sends email follow-ups.",
+          "tools": [
+            "knowledge_base_search",
+            "email_sender"
+          ]
+        }
+      ],
+      "knowledge_base_required": true,
+      "knowledge_base_estimated_size": "medium",
+      "tools_needed": [
+        "email",
+        "knowledge_base"
+      ],
+      "rai_required": true,
+      "estimated_tokens_per_request": 1200,
+      "memory_usage_gb": 2,
+      "reasoning": "A single conversational agent is sufficient since the tasks (question answering and email follow-up) are closely linked in a support flow. A medium-sized knowledge base is needed for company documentation. Email integration is required for follow-ups. RAI is recommended to handle potentially sensitive customer interactions. Estimated tokens reflect the need to parse documentation and draft email responses. Memory usage covers efficient retrieval and on-the-fly document parsing."
+    },
+    "metadata": {
+      "agent_name": "Problem Analyzer Agent",
+      "timestamp": "2024-06-24T23:38:16Z"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "architecture_type": "single_agent",
+      "agent_count": 1,
+      "agents": [
+        {
+          "name": "CustomerSupportChatbot",
+          "type": "conversational_agent",
+          "purpose": "Answers customer questions using company documentation and sends email follow-ups.",
+          "tools": [
+            "knowledge_base_search",
+            "email_sender"
+          ]
+        }
+      ],
+      "knowledge_base_required": true,
+      "knowledge_base_estimated_size": "medium",
+      "tools_needed": [
+        "email",
+        "knowledge_base"
+      ],
+      "rai_required": true,
+      "estimated_tokens_per_request": 1200,
+      "memory_usage_gb": 2,
+      "reasoning": "A single conversational agent is sufficient since the tasks (question answering and email follow-up) are closely linked in a support flow. A medium-sized knowledge base is needed for company documentation. Email integration is required for follow-ups. RAI is recommended to handle potentially sensitive customer interactions. Estimated tokens reflect the need to parse documentation and draft email responses. Memory usage covers efficient retrieval and on-the-fly document parsing."
+    },
+    "metadata": {
+      "agent_name": "Problem Analyzer Agent",
+      "timestamp": "2024-06-24T23:38:16Z"
+    }
+  },
+  "test_timestamp": "2026-01-04T19:29:38.176132",
+  "test_passed": true
+}

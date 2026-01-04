@@ -1,0 +1,314 @@
+{
+  "agent_name": "Architecture Designer Manager",
+  "agent_id": "695abf18a45696ac999e18e0",
+  "agent_purpose": "manager",
+  "description": "Orchestrates architecture design and cost calculation workflow, aggregating analysis from Problem Analyzer and Cost Calculator sub-agents into unified recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "architecture_analysis": {
+        "architecture_type": "string",
+        "agent_count": "number",
+        "agents": [
+          {
+            "name": "string",
+            "type": "string",
+            "purpose": "string",
+            "tools": [
+              "string"
+            ]
+          }
+        ],
+        "knowledge_base_required": "boolean",
+        "tools_needed": [
+          "string"
+        ],
+        "reasoning": "string"
+      },
+      "cost_analysis": {
+        "creation_costs": {
+          "agents": "number",
+          "kb": "number",
+          "tools": "number",
+          "rai": "number",
+          "total": "number"
+        },
+        "monthly_operating_costs": {
+          "kb": "number",
+          "retrieval": "number",
+          "tools": "number",
+          "rai": "number",
+          "model_usage": "number",
+          "total": "number"
+        },
+        "yearly_projection": "number",
+        "line_items": [
+          {
+            "category": "string",
+            "description": "string",
+            "unit_cost": "number",
+            "quantity": "number",
+            "total_monthly": "number"
+          }
+        ]
+      },
+      "recommendations": [
+        "string"
+      ],
+      "executive_summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "architecture_analysis": {
+        "architecture_type": "manager_subagent",
+        "agent_count": 3,
+        "agents": [
+          {
+            "name": "Support Ticket Manager",
+            "type": "manager",
+            "purpose": "Oversees ticket intake, dispatches tasks to subagents, consolidates responses.",
+            "tools": [
+              "Email Integration",
+              "Ticketing System API"
+            ]
+          },
+          {
+            "name": "Knowledge Base Search Agent",
+            "type": "subagent",
+            "purpose": "Efficiently queries and retrieves relevant information from the document-based knowledge base.",
+            "tools": [
+              "Knowledge Base Search API"
+            ]
+          },
+          {
+            "name": "Email Notification Agent",
+            "type": "subagent",
+            "purpose": "Composes and sends timely notifications to users regarding ticket status changes and resolutions.",
+            "tools": [
+              "Email Integration"
+            ]
+          }
+        ],
+        "knowledge_base_required": true,
+        "tools_needed": [
+          "Email Integration",
+          "Ticketing System API",
+          "Knowledge Base Search API"
+        ],
+        "reasoning": "A manager-subagent architecture balances coordination and separation of concerns for reliability and scalability. The manager processes incoming tickets, delegates search/query and communication tasks, and aggregates results. The knowledge base with 500+ documents and 1000 users indicates medium size and traffic, requiring efficient search and moderate memory for embeddings. Email notifications and ticketing integrations are essential for the workflow. RAI features are recommended due to potential user data handling and communications. Estimated token usage accounts for ticket content, search/query, and notifications per request."
+      },
+      "cost_analysis": {
+        "creation_costs": {
+          "agents": 1,
+          "kb": 1,
+          "tools": 1,
+          "rai": 0,
+          "total": 52
+        },
+        "monthly_operating_costs": {
+          "kb": 10,
+          "retrieval": 0.15,
+          "tools": 5,
+          "rai": 0,
+          "model_usage": 22.4,
+          "total": 47.55
+        },
+        "yearly_projection": 570.6,
+        "line_items": [
+          {
+            "category": "Agent Creation",
+            "description": "One-time creation fee (amortized)",
+            "unit_cost": 50,
+            "quantity": 1,
+            "total_monthly": 50
+          },
+          {
+            "category": "Knowledge Base (Small)",
+            "description": "KB search for 500+ docs (<1GB)",
+            "unit_cost": 10,
+            "quantity": 1,
+            "total_monthly": 10
+          },
+          {
+            "category": "Tool Integration",
+            "description": "Email notification integration",
+            "unit_cost": 5,
+            "quantity": 1,
+            "total_monthly": 5
+          },
+          {
+            "category": "Retrieval Operations",
+            "description": "3,000 support ticket queries searched in KB (0.05/1K retrievals)",
+            "unit_cost": 0.05,
+            "quantity": 3,
+            "total_monthly": 0.15
+          },
+          {
+            "category": "Model Usage",
+            "description": "Estimated 480K input + 1.44M output tokens (GPT-4o tier)",
+            "unit_cost": 2.5,
+            "quantity": 0.48,
+            "total_monthly": 1.2
+          },
+          {
+            "category": "Model Usage",
+            "description": "Estimated 1.44M output tokens (GPT-4o tier)",
+            "unit_cost": 10,
+            "quantity": 1.44,
+            "total_monthly": 14.4
+          },
+          {
+            "category": "Model Usage",
+            "description": "Estimated 720K output tokens (GPT-4o tier), email notification (simple output)",
+            "unit_cost": 10,
+            "quantity": 0.72,
+            "total_monthly": 7.2
+          }
+        ]
+      },
+      "recommendations": [
+        "Implement rate limiting or prioritization to ensure reliability at higher ticket volumes.",
+        "Regularly audit and update the knowledge base for accuracy and coverage.",
+        "Consider RAI and compliance features due to user/support data handling.",
+        "Monitor actual model token usage to optimize for costs as ticket volumes or document sizes grow."
+      ],
+      "executive_summary": "The proposed architecture uses a manager-subagent model with clear separation of concerns: a main support manager agent, a knowledge base search agent, and an email notification agent. This ensures high reliability, scalability, and ease of maintenance. Monthly Lyzr platform costs are estimated at $47.55 (yearly: $570.60), driven mainly by knowledge base hosting, retrieval, model output token usage, and integration. Creation cost is estimated at $52. Recommendations primarily focus on scalability, knowledge management, compliance, and monitoring for cost optimization."
+    },
+    "metadata": {
+      "agent_name": "Architecture Designer Manager",
+      "timestamp": "2024-06-20T10:12:35Z"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "architecture_analysis": {
+        "architecture_type": "manager_subagent",
+        "agent_count": 3,
+        "agents": [
+          {
+            "name": "Support Ticket Manager",
+            "type": "manager",
+            "purpose": "Oversees ticket intake, dispatches tasks to subagents, consolidates responses.",
+            "tools": [
+              "Email Integration",
+              "Ticketing System API"
+            ]
+          },
+          {
+            "name": "Knowledge Base Search Agent",
+            "type": "subagent",
+            "purpose": "Efficiently queries and retrieves relevant information from the document-based knowledge base.",
+            "tools": [
+              "Knowledge Base Search API"
+            ]
+          },
+          {
+            "name": "Email Notification Agent",
+            "type": "subagent",
+            "purpose": "Composes and sends timely notifications to users regarding ticket status changes and resolutions.",
+            "tools": [
+              "Email Integration"
+            ]
+          }
+        ],
+        "knowledge_base_required": true,
+        "tools_needed": [
+          "Email Integration",
+          "Ticketing System API",
+          "Knowledge Base Search API"
+        ],
+        "reasoning": "A manager-subagent architecture balances coordination and separation of concerns for reliability and scalability. The manager processes incoming tickets, delegates search/query and communication tasks, and aggregates results. The knowledge base with 500+ documents and 1000 users indicates medium size and traffic, requiring efficient search and moderate memory for embeddings. Email notifications and ticketing integrations are essential for the workflow. RAI features are recommended due to potential user data handling and communications. Estimated token usage accounts for ticket content, search/query, and notifications per request."
+      },
+      "cost_analysis": {
+        "creation_costs": {
+          "agents": 1,
+          "kb": 1,
+          "tools": 1,
+          "rai": 0,
+          "total": 52
+        },
+        "monthly_operating_costs": {
+          "kb": 10,
+          "retrieval": 0.15,
+          "tools": 5,
+          "rai": 0,
+          "model_usage": 22.4,
+          "total": 47.55
+        },
+        "yearly_projection": 570.6,
+        "line_items": [
+          {
+            "category": "Agent Creation",
+            "description": "One-time creation fee (amortized)",
+            "unit_cost": 50,
+            "quantity": 1,
+            "total_monthly": 50
+          },
+          {
+            "category": "Knowledge Base (Small)",
+            "description": "KB search for 500+ docs (<1GB)",
+            "unit_cost": 10,
+            "quantity": 1,
+            "total_monthly": 10
+          },
+          {
+            "category": "Tool Integration",
+            "description": "Email notification integration",
+            "unit_cost": 5,
+            "quantity": 1,
+            "total_monthly": 5
+          },
+          {
+            "category": "Retrieval Operations",
+            "description": "3,000 support ticket queries searched in KB (0.05/1K retrievals)",
+            "unit_cost": 0.05,
+            "quantity": 3,
+            "total_monthly": 0.15
+          },
+          {
+            "category": "Model Usage",
+            "description": "Estimated 480K input + 1.44M output tokens (GPT-4o tier)",
+            "unit_cost": 2.5,
+            "quantity": 0.48,
+            "total_monthly": 1.2
+          },
+          {
+            "category": "Model Usage",
+            "description": "Estimated 1.44M output tokens (GPT-4o tier)",
+            "unit_cost": 10,
+            "quantity": 1.44,
+            "total_monthly": 14.4
+          },
+          {
+            "category": "Model Usage",
+            "description": "Estimated 720K output tokens (GPT-4o tier), email notification (simple output)",
+            "unit_cost": 10,
+            "quantity": 0.72,
+            "total_monthly": 7.2
+          }
+        ]
+      },
+      "recommendations": [
+        "Implement rate limiting or prioritization to ensure reliability at higher ticket volumes.",
+        "Regularly audit and update the knowledge base for accuracy and coverage.",
+        "Consider RAI and compliance features due to user/support data handling.",
+        "Monitor actual model token usage to optimize for costs as ticket volumes or document sizes grow."
+      ],
+      "executive_summary": "The proposed architecture uses a manager-subagent model with clear separation of concerns: a main support manager agent, a knowledge base search agent, and an email notification agent. This ensures high reliability, scalability, and ease of maintenance. Monthly Lyzr platform costs are estimated at $47.55 (yearly: $570.60), driven mainly by knowledge base hosting, retrieval, model output token usage, and integration. Creation cost is estimated at $52. Recommendations primarily focus on scalability, knowledge management, compliance, and monitoring for cost optimization."
+    },
+    "metadata": {
+      "agent_name": "Architecture Designer Manager",
+      "timestamp": "2024-06-20T10:12:35Z"
+    }
+  },
+  "test_timestamp": "2026-01-04T19:30:07.797982",
+  "test_passed": true
+}

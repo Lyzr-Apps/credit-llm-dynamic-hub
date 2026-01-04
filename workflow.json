@@ -1,0 +1,150 @@
+{
+  "workflow": {
+    "id": "lyzr-credit-cost-calculator",
+    "name": "Lyzr Credit Cost Calculator",
+    "description": "Manager-subagent workflow for analyzing problem statements and calculating Lyzr platform costs",
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "Input",
+        "label": "User Problem Statement",
+        "nodeCategory": "input",
+        "position": {
+          "x": 100,
+          "y": 200
+        }
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Architecture Designer Manager",
+        "nodeCategory": "agent",
+        "agentId": "695abf18a45696ac999e18e0",
+        "position": {
+          "x": 400,
+          "y": 200
+        }
+      },
+      {
+        "id": "problem_analyzer",
+        "type": "Agent",
+        "label": "Problem Analyzer Agent",
+        "nodeCategory": "agent",
+        "agentId": "695abf02c2dad05ba69ac4fb",
+        "position": {
+          "x": 250,
+          "y": 400
+        }
+      },
+      {
+        "id": "cost_calculator",
+        "type": "Agent",
+        "label": "Cost Calculator Agent",
+        "nodeCategory": "agent",
+        "agentId": "695abf0dc2dad05ba69ac4fc",
+        "position": {
+          "x": 550,
+          "y": 400
+        }
+      },
+      {
+        "id": "response_output",
+        "type": "Output",
+        "label": "Architecture & Cost Report",
+        "nodeCategory": "end",
+        "position": {
+          "x": 400,
+          "y": 600
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge_input_manager",
+        "source": "user_input",
+        "target": "manager_agent",
+        "label": "problem statement"
+      },
+      {
+        "id": "edge_manager_analyzer",
+        "source": "manager_agent",
+        "target": "problem_analyzer",
+        "label": "analyze architecture"
+      },
+      {
+        "id": "edge_manager_calculator",
+        "source": "manager_agent",
+        "target": "cost_calculator",
+        "label": "calculate costs"
+      },
+      {
+        "id": "edge_analyzer_output",
+        "source": "problem_analyzer",
+        "target": "response_output",
+        "label": "architecture design"
+      },
+      {
+        "id": "edge_calculator_output",
+        "source": "cost_calculator",
+        "target": "response_output",
+        "label": "cost breakdown"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agentId": "695abf02c2dad05ba69ac4fb",
+      "name": "Problem Analyzer Agent",
+      "type": "sub_agent",
+      "description": "Analyzes problem statements and designs optimal agent architectures with infrastructure requirements",
+      "role": "Architecture Designer",
+      "goal": "Analyze problem statements and design optimal agent architectures",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.4,
+      "top_p": 1,
+      "responseSchema": "response_schemas/problem_analyzer_agent_response.json"
+    },
+    {
+      "agentId": "695abf0dc2dad05ba69ac4fc",
+      "name": "Cost Calculator Agent",
+      "type": "sub_agent",
+      "description": "Calculates Lyzr platform costs based on architecture specifications with itemized breakdown and projections",
+      "role": "Pricing Specialist",
+      "goal": "Calculate Lyzr platform costs based on architecture specifications",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.2,
+      "top_p": 1,
+      "responseSchema": "response_schemas/cost_calculator_agent_response.json"
+    },
+    {
+      "agentId": "695abf18a45696ac999e18e0",
+      "name": "Architecture Designer Manager",
+      "type": "manager_agent",
+      "description": "Orchestrates architecture design and cost calculation workflow for Lyzr agent systems",
+      "role": "Workflow Coordinator",
+      "goal": "Analyze user problem statements and orchestrate architecture design with cost calculation",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managedAgents": [
+        {
+          "id": "695abf02c2dad05ba69ac4fb",
+          "name": "Problem Analyzer Agent"
+        },
+        {
+          "id": "695abf0dc2dad05ba69ac4fc",
+          "name": "Cost Calculator Agent"
+        }
+      ],
+      "responseSchema": "response_schemas/architecture_designer_manager_response.json"
+    }
+  ],
+  "executionFlow": {
+    "type": "manager_subagent",
+    "entryPoint": "manager_agent",
+    "description": "User provides problem statement -> Manager coordinates Problem Analyzer and Cost Calculator -> Unified report returned"
+  }
+}

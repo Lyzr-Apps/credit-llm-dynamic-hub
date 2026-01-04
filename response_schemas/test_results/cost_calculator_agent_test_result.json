@@ -1,0 +1,78 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "695abf0dc2dad05ba69ac4fc",
+  "test_message": "Based on a single-agent architecture with email tool (5 tools total), knowledge base (medium 5GB), 500 sessions/month, 10 queries/session, using GPT-5-Mini, estimated 1200 tokens per request. Calculate monthly and yearly costs.",
+  "expected_purpose": "calculator",
+  "timestamp": "2026-01-04T19:29:42.669002",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "creation_costs": {
+        "agents": 50,
+        "kb": 0,
+        "tools": 0,
+        "rai": 0,
+        "total": 50
+      },
+      "monthly_operating_costs": {
+        "kb": 25,
+        "retrieval": 0.25,
+        "tools": 25,
+        "rai": 0,
+        "model_usage": 48,
+        "total": 98.25
+      },
+      "yearly_projection": 1179,
+      "line_items": [
+        {
+          "category": "Agent Creation",
+          "description": "One-time fee for 1 agent, amortized monthly ($50/1 month)",
+          "unit_cost": 50,
+          "quantity": 1,
+          "total_monthly": 50
+        },
+        {
+          "category": "Knowledge Base",
+          "description": "Medium Knowledge Base (1-10GB)",
+          "unit_cost": 25,
+          "quantity": 1,
+          "total_monthly": 25
+        },
+        {
+          "category": "Tool Integration",
+          "description": "5 tools integrated",
+          "unit_cost": 5,
+          "quantity": 5,
+          "total_monthly": 25
+        },
+        {
+          "category": "API Retrieval Operations",
+          "description": "50,000 retrievals/month (500 sessions \u00d7 10 queries \u00d7 1 op/query)",
+          "unit_cost": 0.05,
+          "quantity": 50,
+          "total_monthly": 0.25
+        },
+        {
+          "category": "Model Token Usage",
+          "description": "GPT-5-Mini, 6M input tokens/month @$0.80 + 6M output tokens/month @$3.20",
+          "unit_cost": 0,
+          "quantity": 0,
+          "total_monthly": 48
+        }
+      ],
+      "cost_assumptions": {
+        "sessions_per_month": 500,
+        "queries_per_session": 10,
+        "model_tier": "GPT-5-Mini",
+        "tokens_per_request": 1200
+      }
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2024-06-10T16:22:14Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"creation_costs\": {\n      \"agents\": 50,\n      \"kb\": 0,\n      \"tools\": 0,\n      \"rai\": 0,\n      \"total\": 50\n    },\n    \"monthly_operating_costs\": {\n      \"kb\": 25,\n      \"retrieval\": 0.25,\n      \"tools\": 25,\n      \"rai\": 0,\n      \"model_usage\": 48,\n      \"total\": 98.25\n    },\n    \"yearly_projection\": 1179,\n    \"line_items\": [\n      {\n        \"category\": \"Agent Creation\",\n        \"description\": \"One-time fee for 1 agent, amortized monthly ($50/1 month)\",\n        \"unit_cost\": 50,\n        \"quantity\": 1,\n        \"total_monthly\": 50\n      },\n      {\n        \"category\": \"Knowledge Base\",\n        \"description\": \"Medium Knowledge Base (1-10GB)\",\n        \"unit_cost\": 25,\n        \"quantity\": 1,\n        \"total_monthly\": 25\n      },\n      {\n        \"category\": \"Tool Integration\",\n        \"description\": \"5 tools integrated\",\n        \"unit_cost\": 5,\n        \"quantity\": 5,\n        \"total_monthly\": 25\n      },\n      {\n        \"category\": \"API Retrieval Operations\",\n        \"description\": \"50,000 retrievals/month (500 sessions \u00d7 10 queries \u00d7 1 op/query)\",\n        \"unit_cost\": 0.05,\n        \"quantity\": 50,\n        \"total_monthly\": 0.25\n      },\n      {\n        \"category\": \"Model Token Usage\",\n        \"description\": \"GPT-5-Mini, 6M input tokens/month @$0.80 + 6M output tokens/month @$3.20\",\n        \"unit_cost\": 0,\n        \"quantity\": 0,\n        \"total_monthly\": 48\n      }\n    ],\n    \"cost_assumptions\": {\n      \"sessions_per_month\": 500,\n      \"queries_per_session\": 10,\n      \"model_tier\": \"GPT-5-Mini\",\n      \"tokens_per_request\": 1200\n    }\n  },\n  \"metadata\": {\n    \"agent_name\": \"Cost Calculator Agent\",\n    \"timestamp\": \"2024-06-10T16:22:14Z\"\n  }\n}"
+}
